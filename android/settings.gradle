@@ -1,0 +1,25 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS) // ✅ 改成这一行
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "lab07_25f"
+include(":app")
+
+// 👇 修复 path_provider_android 编译问题
+gradle.beforeProject { project ->
+    if (project.hasProperty("android") && project.name.contains("path_provider_android")) {
+        project.ext.set("compileSdkVersion", 34)
+    }
+}

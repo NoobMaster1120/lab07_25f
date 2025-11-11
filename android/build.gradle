@@ -1,0 +1,21 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.4.2'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24'
+    }
+}
+
+// ✅ 不再重复 allprojects 仓库定义
+
+// 👇 保留 subprojects，确保所有子模块 compileSdk = 34
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty("android") && project.android.hasProperty("compileSdkVersion")) {
+            project.android.compileSdkVersion = 34
+        }
+    }
+}
